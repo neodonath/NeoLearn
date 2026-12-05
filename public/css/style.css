@@ -1,0 +1,92 @@
+
+/* NEОLEARN NAVIGATION */
+
+.header {
+    background: #ffffff;
+        padding: 15px 5%;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+                position: sticky;
+                    top: 0;
+                        z-index: 100;
+                        }
+
+                        .navbar {
+                            display: flex;
+                                align-items: center;
+                                    justify-content: space-between;
+                                        gap: 20px;
+                                        }
+
+                                        .logo {
+                                            font-size: 27px;
+                                                font-weight: bold;
+                                                    color: #10213b;
+                                                        text-decoration: none;
+                                                        }
+
+                                                        .logo span {
+                                                            color: #2563eb;
+                                                            }
+
+                                                            .nav-links {
+                                                                display: flex;
+                                                                    gap: 25px;
+                                                                    }
+
+                                                                    .nav-links a,
+                                                                    .nav-buttons a {
+                                                                        text-decoration: none;
+                                                                            color: #34445c;
+                                                                                font-weight: 600;
+                                                                                }
+
+                                                                                .nav-links a:hover {
+                                                                                    color: #2563eb;
+                                                                                    }
+
+                                                                                    .nav-buttons {
+                                                                                        display: flex;
+                                                                                            align-items: center;
+                                                                                                gap: 20px;
+                                                                                                }
+
+                                                                                                .join-btn {
+                                                                                                    background: #2563eb;
+                                                                                                        color: white !important;
+                                                                                                            padding: 11px 20px;
+                                                                                                                border-radius: 8px;
+                                                                                                                }
+
+                                                                                                                .join-btn:hover {
+                                                                                                                    background: #174bbd;
+                                                                                                                    }
+
+                                                                                                                    @media (max-width: 600px) {
+                                                                                                                        .navbar {
+                                                                                                                                flex-wrap: wrap;
+                                                                                                                                    }
+
+                                                                                                                                        .nav-links {
+                                                                                                                                                order: 3;
+                                                                                                                                                        width: 100%;
+                                                                                                                                                                justify-content: center;
+                                                                                                                                                                        gap: 15px;
+                                                                                                                                                                            }
+
+                                                                                                                                                                                .nav-links a {
+                                                                                                                                                                                        font-size: 13px;
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                                .nav-buttons {
+                                                                                                                                                                                                        gap: 10px;
+                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                .nav-buttons a {
+                                                                                                                                                                                                                        font-size: 13px;
+                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                .join-btn {
+                                                                                                                                                                                                                                        padding: 8px 12px;
+                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                            
