@@ -1,0 +1,87 @@
+CREATE DATABASE IF NOT EXISTS neolearn
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE neolearn;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('student','teacher','admin') NOT NULL DEFAULT 'student',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS courses (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  teacher_id BIGINT UNSIGNED NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  description TEXT,
+  category VARCHAR(100) DEFAULT 'General',
+  level ENUM('beginner','intermediate','advanced') DEFAULT 'beginner',
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_courses_teacher FOREIGN KEY (teacher_id) REFERENCES users(id)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS lessons (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  course_id BIGINT UNSIGNED NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  content MEDIUMTEXT,
+  position INT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_lessons_course FOREIGN KEY (course_id) REFERENCES courses(id)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS enrollments (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  student_id BIGINT UNSIGNED NOT NULL,
+  course_id BIGINT UNSIGNED NOT NULL,
+  enrolled_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_enrollment (student_id, course_id),
+  PRIMARY KEY (id),
+  CONSTRAINT fk_enrollments_student FOREIGN KEY (student_id) REFERENCES users(id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_enrollments_course FOREIGN KEY (course_id) REFERENCES courses(id)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS quizzes (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  course_id BIGINT UNSIGNED NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_quizzes_course FOREIGN KEY (course_id) REFERENCES courses(id)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS quiz_questions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  quiz_id BIGINT UNSIGNED NOT NULL,
+  question TEXT NOT NULL,
+  options_json JSON NOT NULL,
+  correct_option INT NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_questions_quiz FOREIGN KEY (quiz_id) REFERENCES quizzes(id)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  quiz_id BIGINT UNSIGNED NOT NULL,
+  student_id BIGINT UNSIGNED NOT NULL,
+  score DECIMAL(6,2) NOT NULL DEFAULT 0,
+  attempted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_attempts_quiz FOREIGN KEY (quiz_id) REFERENCES quizzes(id)
+    ON DELETE CASCADE,
+  CONSTRAINT fk_attempts_student FOREIGN KEY (student_id) REFERENCES users(id)
+    ON DELETE CASCADE
+);

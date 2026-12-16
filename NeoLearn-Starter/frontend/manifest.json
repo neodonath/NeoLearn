@@ -1,0 +1,12 @@
+{
+  "name": "NeoLearn — Learn smarter. Go further.",
+  "short_name": "NeoLearn",
+  "description": "A learning platform for curious minds everywhere.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07152f",
+  "theme_color": "#07152f",
+  "icons": [
+    { "src": "/assets/neolearn-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

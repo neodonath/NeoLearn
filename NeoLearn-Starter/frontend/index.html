@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152f">
+  <meta name="description" content="NeoLearn helps everyone learn smarter with courses, practice and intelligent learning tools.">
+  <title>NeoLearn — Learn smarter. Go further.</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/neolearn-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="NeoLearn home"><span class="brand-mark">N</span><span>Neo<span class="brand-light">Learn</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#courses">Explore courses</a><a href="#features">Why NeoLearn</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-quiet" data-open="login">Log in</button>
+      <button class="btn btn-primary" data-open="register">Get started <span>↗</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> A smarter way to learn</div>
+        <h1>Unlock your next<br><span class="gradient-text">possibility.</span></h1>
+        <p class="hero-description">Build knowledge, grow your skills and move toward your goals. One learning experience, made for everyone.</p>
+        <div class="hero-actions"><button class="btn btn-primary btn-large" data-open="register">Start learning <span>→</span></button><a class="text-link" href="#courses">Explore courses <span>↗</span></a></div>
+        <div class="trust-row"><div class="avatar-stack"><span>S</span><span>T</span><span>L</span></div><p><strong>For curious minds everywhere</strong><br><small>Students · Teachers · Lifelong learners</small></p></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract digital learning illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core-card"><div class="core-symbol">N</div><span>KNOWLEDGE IN MOTION</span><strong>Learn beyond<br>boundaries.</strong><div class="core-line"></div><small>YOUR JOURNEY STARTS HERE</small></div>
+        <div class="float-chip chip-top">✦ &nbsp; Think bigger</div><div class="float-chip chip-bottom">⌁ &nbsp; Keep growing</div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap">
+      <div><strong>01</strong><span>One learning space</span></div><div><strong>∞</strong><span>Possibilities to explore</span></div><div><strong>24/7</strong><span>Learn at your pace</span></div>
+    </section>
+
+    <section class="section-wrap section-block" id="features">
+      <div class="section-heading"><div><div class="eyebrow">THE NEOLEARN EXPERIENCE</div><h2>Everything you need<br>to <span class="gradient-text">move forward.</span></h2></div><p>Tools and learning experiences designed to help every learner make meaningful progress.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-highlight"><div class="feature-icon">✧</div><span class="card-kicker">INTELLIGENT LEARNING</span><h3>Learn with clarity</h3><p>Get ready for a more guided learning experience, with an AI tutor planned for a future release.</p><span class="card-number">01 / LEARN</span></article>
+        <article class="feature-card"><div class="feature-icon">▤</div><span class="card-kicker">COURSES</span><h3>Explore new skills</h3><p>Discover learning opportunities across subjects, interests and skill levels.</p><span class="card-number">02 / EXPLORE</span></article>
+        <article class="feature-card"><div class="feature-icon">⌁</div><span class="card-kicker">PRACTICE</span><h3>Put knowledge to work</h3><p>Build confidence through practice, quizzes and assessments as they become available.</p><span class="card-number">03 / PRACTICE</span></article>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block courses-section" id="courses">
+      <div class="section-heading"><div><div class="eyebrow">KEEP YOUR CURIOSITY ACTIVE</div><h2>Explore learning.</h2></div><p>Published courses from NeoLearn teachers will appear here.</p></div>
+      <div class="course-grid" id="courseGrid"><div class="empty-state"><span class="empty-icon">✦</span><h3>Your next subject starts here.</h3><p>Courses will appear here when teachers publish them.</p></div></div>
+    </section>
+
+    <section class="cta section-wrap" id="about"><div><div class="eyebrow">YOUR FUTURE IS A WORK IN PROGRESS</div><h2>Stay curious.<br><span class="gradient-text">Keep becoming.</span></h2><p>Join a learning community built around possibility.</p></div><button class="btn btn-primary btn-large" data-open="register">Join NeoLearn <span>→</span></button></section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">N</span><span>Neo<span class="brand-light">Learn</span></span></a><p>Education without boundaries.</p><small>© <span id="year"></span> NeoLearn. Built for curious minds.</small></footer>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="brand modal-brand"><span class="brand-mark">N</span><span>Neo<span class="brand-light">Learn</span></span></div>
+      <div class="eyebrow">YOUR LEARNING JOURNEY</div><h2 id="modalTitle">Create your account</h2><p class="modal-intro" id="modalIntro">Start building your next possibility.</p>
+      <form id="authForm">
+        <div class="field" id="nameField"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" placeholder="Your full name"></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required></div>
+        <div class="field" id="roleField"><label for="role">I am joining as a</label><select id="role" name="role"><option value="student">Student / learner</option><option value="teacher">Teacher</option></select></div>
+        <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Create account <span>→</span></button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+      <p class="switch-auth"><span id="switchText">Already have an account?</span> <button id="switchMode" type="button">Log in</button></p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
